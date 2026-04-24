@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+@import './antd-overrides.css';
+
+@import 'antd/dist/reset.css';
+
+/* تنظیمات RTL برای Ant Design */
+html[dir='rtl'] .ant-input-search .ant-input {
+	border-radius: 0 6px 6px 0;
+}
+
+html[dir='rtl'] .ant-input-search .ant-btn {
+	border-radius: 6px 0 0 6px;
+}

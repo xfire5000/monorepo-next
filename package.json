@@ -1,0 +1,42 @@
+{
+  "name": "enterprise-mfe",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:shell": "turbo run dev --filter=shell",
+    "dev:subsystem": "turbo run dev --filter=subsystem*",
+    "dev:gateway": "turbo run dev --filter=gateway",
+    "build": "turbo run build",
+    "build:shell": "turbo run build --filter=shell",
+    "build:subsystems": "turbo run build --filter=subsystem*",
+    "start": "turbo run start",
+    "start:shell": "turbo run start --filter=shell",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean && rm -rf node_modules/.cache",
+    "clean:all": "turbo run clean && rm -rf node_modules .turbo",
+    "create:subsystem": "node scripts/create-subsystem.js",
+    "openapi:sync": "node scripts/sync-openapi.js",
+    "openapi:watch": "nodemon --watch scripts/sync-openapi.js --exec 'pnpm openapi:sync'",
+    "openapi:generate": "openapi-typescript packages/shared-openapi/src/specs/openapi.json -o packages/shared-openapi/src/types.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "format:staged": "pretty-quick --staged"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "packageManager": "pnpm@10.15.1",
+  "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "@types/css": "^0.0.38",
+    "@types/node": "^25.6.0",
+    "eslint": "^10.2.1",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.8.3",
+    "prettier-plugin-sort-json": "^4.2.0",
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "turbo": "^2.9.6",
+    "typescript": "^6.0.3"
+  }
+}
