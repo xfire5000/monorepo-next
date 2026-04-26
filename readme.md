@@ -36,15 +36,18 @@
 This project implements a **Multi-Zones Micro-Frontend Architecture** using
 Next.js 16, designed to support **70 independent subsystems** with minimal RAM
 consumption and maximum scalability.
-┌─────────────────────────────────────────────────────────────────────────────┐
+┌───────────────────────────┐
 │ Browser │
-└─────────────────────────────────────────────────────────────────────────────┘
+└───────────────────────────┘
 │ ▼
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ Gateway (Port 8080) │ │ • Authentication (JWT) │ │ • Rate Limiting │ │ •
-Request Routing │ │ • HSTS Security │
-└─────────────────────────────────────────────────────────────────────────────┘
-│ ┌───────────────────────┼───────────────────────┐ ▼ ▼ ▼ ┌───────────────────┐
+┌───────────────────────────┐
+│ Gateway (Port 8080) 
+| Authentication (JWT) 
+│ Rate Limiting
+│ Request Routing 
+│ HSTS Security
+└───────────────────────────┘
+│ ┌────────┼────────┐ ▼ ▼ ▼ ┌───────────────────┐
 ┌───────────────────┐ ┌───────────────────┐ │ Shell (Port 3000)│ │ Subsystem 1
 (3001)│ │ Subsystem N (30xx)│ │ • Main Container │ │ • Financial │ │ • Other
 Services │ │ • Auth Provider │ │ • HR │ │ │ └───────────────────┘
