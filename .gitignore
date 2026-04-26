@@ -72,3 +72,7 @@ temp/
 
 # example env file (commit شود)
 !.env.example
+
+# apps
+!/apps
+!/apps/**/
